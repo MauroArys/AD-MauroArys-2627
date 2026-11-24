@@ -6,7 +6,7 @@ POST {{host}}/auth/register
 Content-Type: application/json
 
 {
-  "username": "mauro2",
+  "username": "mauro3",
   "password": "geheim123"
 }
 
@@ -15,12 +15,30 @@ POST {{host}}/auth/login
 Content-Type: application/json
 
 {
-  "username": "mauro2",
+  "username": "mauro3",
   "password": "geheim123"
 }
 
 ### 3. Alle rooms ophalen
 GET {{host}}/rooms
+
+### 1 room ophalen
+GET {{host}}/rooms/1
+
+### Zaal bijwerken
+PUT {{host}}/rooms/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWF1cm8yIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3OTM3MDE1OTYsImlzcyI6Ik1vdmllQXBpIiwiYXVkIjoiTW92aWVBcGlVc2VycyJ9.hiCZH27rvVu9C8ZntF8ng2uumaetKsSZkoZ8Gh2jJAo
+
+{
+  "name": "Vergaderzaal A Updated",
+  "capacity": 12,
+  "floor": 1,
+  "location": "Gebouw A"
+}
+
+### Zaal verwijderen
+DELETE {{host}}/rooms/5
 
 ### 4. Bookings van een room ophalen
 GET {{host}}/rooms/1/bookings
@@ -44,3 +62,15 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hc
 
 ### 7. Alle equipment van een room ophalen
 GET {{host}}/rooms/1/equipment
+
+### 5. Nieuwe zaal maken 
+POST {{host}}/rooms
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWF1cm8yIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3OTM3MDE1OTYsImlzcyI6Ik1vdmllQXBpIiwiYXVkIjoiTW92aWVBcGlVc2VycyJ9.hiCZH27rvVu9C8ZntF8ng2uumaetKsSZkoZ8Gh2jJAo
+
+{
+  "name": "Innovatieruimte",
+  "capacity": 10,
+  "floor": 2,
+  "location": "Gebouw D"
+}

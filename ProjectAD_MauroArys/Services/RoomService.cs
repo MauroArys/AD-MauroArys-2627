@@ -44,6 +44,7 @@ namespace ProjectAD_MauroArys.Services
             room.Name = dto.Name;
             room.Capacity = dto.Capacity;
             room.Floor = dto.Floor;
+            room.Location = dto.Location;
 
             await _repository.UpdateAsync(room);
             return true;

@@ -151,3 +151,17 @@ C:\dev\ProjectAD_MauroArys\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.d
 C:\dev\ProjectAD_MauroArys\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 C:\dev\ProjectAD_MauroArys\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
 C:\dev\ProjectAD_MauroArys\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+C:\dev\ProjectAD_MauroArys\bin\Debug\net10.0\ProjectAD_MauroArys.staticwebassets.runtime.json
+C:\dev\ProjectAD_MauroArys\bin\Debug\net10.0\ProjectAD_MauroArys.runtimeconfig.dev.json
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\HotReload\browser-tools-key.public.json
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\HotReload\browser-tools-key.private.json
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\jsmodules\jsmodules.build.manifest.json
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\scopedcss\scopedcss.cache
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\compressed\8i65ygemua-{0}-tchfgznwy8-tchfgznwy8.gz
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\compressed\ijkrpvcrcg-{0}-6auycbme2h-6auycbme2h.gz
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\compressed\bvu3g047ei-{0}-v1vy2to33n-v1vy2to33n.gz
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\compressed\sa42mt2l5n-{0}-ysew0n4kjn-ysew0n4kjn.gz
+C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

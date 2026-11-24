@@ -13,5 +13,7 @@ namespace ProjectAD_MauroArys.Dtos
 
         [Range(0, 50, ErrorMessage = "Floor moet tussen 0 en 50 liggen.")]
         public int Floor { get; set; }
+
+        public string Location { get; set; } = "";
     }
 }

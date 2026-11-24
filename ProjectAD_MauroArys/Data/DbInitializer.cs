@@ -10,10 +10,10 @@ namespace ProjectAD_MauroArys.Data
                 return;
 
             // 1. Zalen toevoegen
-            var roomA = new Room { Name = "Vergaderzaal A", Capacity = 8, Floor = 1 };
-            var roomB = new Room { Name = "Vergaderzaal B", Capacity = 4, Floor = 1 };
-            var roomC = new Room { Name = "Brainstormruimte", Capacity = 12, Floor = 2 };
-            var roomD = new Room { Name = "Directiekamer", Capacity = 6, Floor = 3 };
+            var roomA = new Room { Name = "Vergaderzaal A", Capacity = 8, Floor = 1, Location= "Gebouw A" };
+            var roomB = new Room { Name = "Vergaderzaal B", Capacity = 4, Floor = 1, Location = "Gebouw A" };
+            var roomC = new Room { Name = "Brainstormruimte", Capacity = 12, Floor = 2, Location= "Gebouw B" };
+            var roomD = new Room { Name = "Directiekamer", Capacity = 6, Floor = 3, Location = "Gebouw C" };
 
             context.Rooms.AddRange(roomA, roomB, roomC, roomD);
             context.SaveChanges(); 

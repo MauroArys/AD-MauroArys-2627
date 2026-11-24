@@ -11,7 +11,8 @@ namespace ProjectAD_MauroArys.Dtos
                 Id = room.Id,
                 Name = room.Name,
                 Capacity = room.Capacity,
-                Floor = room.Floor
+                Floor = room.Floor,
+                Location = room.Location,
             };
         }
         public static RoomDetailDto ToDetailDto(this Room room)
@@ -22,6 +23,7 @@ namespace ProjectAD_MauroArys.Dtos
                 Name = room.Name,
                 Capacity = room.Capacity,
                 Floor = room.Floor,
+                Location = room.Location,
                 Bookings = room.Bookings.Select(b => b.ToDto()).ToList()
             };
         }
@@ -32,7 +34,8 @@ namespace ProjectAD_MauroArys.Dtos
             {
                 Name = dto.Name,
                 Capacity = dto.Capacity,
-                Floor = dto.Floor
+                Floor = dto.Floor,
+                Location = dto.Location,
             };
         }
     }
