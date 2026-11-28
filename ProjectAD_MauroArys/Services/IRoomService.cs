@@ -12,10 +12,11 @@ namespace ProjectAD_MauroArys.Services
         Task<bool> DeleteAsync(int id);
 
         Task<List<BookingDto>?> GetBookingsAsync(int roomId);
-        Task<BookingDto?> AddBookingAsync(int roomId, BookingInputDto dto);
-        Task<bool> DeleteBookingAsync(int bookingId);
+        Task<BookingDto?> GetBookingAsync(int roomId, int bookingId);
+        Task<BookingResult> AddBookingAsync(int roomId, BookingInputDto dto, string bookedBy);
+        Task<bool> DeleteBookingAsync(int roomId, int bookingId);
 
-        Task<List<Equipment>?> GetEquipmentAsync(int roomId);
+        Task<List<EquipmentDto>?> GetEquipmentAsync(int roomId);
 
     }
 }

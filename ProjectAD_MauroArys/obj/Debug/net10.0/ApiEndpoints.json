@@ -196,6 +196,27 @@
   },
   {
     "ContainingType": "ProjectAD_MauroArys.Controllers.BookingsController",
+    "Method": "GetById",
+    "RelativePath": "rooms/{roomId}/bookings/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roomId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjectAD_MauroArys.Controllers.BookingsController",
     "Method": "Delete",
     "RelativePath": "rooms/{roomId}/bookings/{id}",
     "HttpMethod": "DELETE",

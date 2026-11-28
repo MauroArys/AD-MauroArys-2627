@@ -18,6 +18,7 @@ namespace ProjectAD_MauroArys.Data
         Task DeleteBookingAsync(Booking booking);
 
         Task<List<Equipment>> GetEquipmentAsync(int roomId);
-
+        Task<bool> NameExistsAsync(string name);
+        Task<bool> HasOverlapAsync(int roomId, DateTime start, DateTime end);
     }
 }

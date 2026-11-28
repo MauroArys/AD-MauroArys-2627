@@ -1,5 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using ProjectAD_MauroArys.Dtos;
 using ProjectAD_MauroArys.Services;
 
@@ -28,38 +28,51 @@ namespace ProjectAD_MauroArys.Controllers
         {
             var room = await _service.GetByIdAsync(id);
             if (room is null)
+            {
                 return NotFound();
-
+            }
+                
             return Ok(room);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(RoomInputDto dto)
         {
             var created = await _service.CreateAsync(dto);
             if (created is null)
+            {
                 return Problem(
                     title: "Er bestaat al een vergaderruimte met deze naam",
                     statusCode: StatusCodes.Status409Conflict);
-            return CreatedAtAction(nameof(GetById), new { id = created!.Id }, created);
+            }
+
+            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, RoomInputDto dto)
         {
             var success = await _service.UpdateAsync(id, dto);
             if (!success)
+            {
                 return NotFound();
+            }
 
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             var success = await _service.DeleteAsync(id);
             if (!success)
+            {
                 return NotFound();
+            }
+                
 
             return NoContent();
         }
@@ -70,8 +83,10 @@ namespace ProjectAD_MauroArys.Controllers
             var equipment = await _service.GetEquipmentAsync(id);
 
             if (equipment is null)
+            {
                 return NotFound();
-
+            }
+                
             return Ok(equipment);
         }
 

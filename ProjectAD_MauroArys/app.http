@@ -1,76 +1,362 @@
-# For more info on HTTP files go to https://aka.ms/vs/httpfile
 @host = https://localhost:7184
 
-### 1. Registreren
+# Stap 1: voer hieronder eerst de twee login-verzoeken uit (A6 en A7) en plak het
+# token uit elke response hier (zonder aanhalingstekens). Een token blijft 1 uur
+# geldig: krijg je later overal 401, log dan opnieuw in en plak de nieuwe tokens.
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NTg2MTY3MiwiaXNzIjoiTWVldGluZ1Jvb21BcGkiLCJhdWQiOiJNZWV0aW5nUm9vbUFwaVVzZXJzIn0.2qELbxWtImgyn0xiuDRd2pDdSUMcIxdLUh5gx9wANYc
+@userToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjIiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoidGVzdHVzZXIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwiZXhwIjoxNzk1ODYxNjk0LCJpc3MiOiJNZWV0aW5nUm9vbUFwaSIsImF1ZCI6Ik1lZXRpbmdSb29tQXBpVXNlcnMifQ.ol0WBsYNnIM95L7RJke-6Lv05KXA340x2U5n1WcrOiA
+
+# =====================================================================
+# VOLLEDIG TESTBESTAND - Boekingssysteem vergaderzalen
+# =====================================================================
+# Voorbereiding (verse database nodig, de ids hieronder zijn vast):
+#   1. Verwijder meetingrooms.db, meetingrooms.db-shm en meetingrooms.db-wal
+#   2. dotnet ef database update
+#   3. Start de API en pas @host hierboven aan naar jouw poort
+#
+# Werk de verzoeken van boven naar onder af. In de titel staat telkens
+# welke statuscode (of welk resultaat) je verwacht.
+#
+# Seed-data op een verse database:
+#   Zalen:     1 = Vergaderzaal A, 2 = Vergaderzaal B, 3 = Brainstormruimte, 4 = Directiekamer
+#   Boekingen: 1 + 2 in zaal 1 (02/03/2026), 3 in zaal 3 (03/03/2026)
+#   Gebruiker: admin / Admin123!  (rol Admin)
+#
+# Nieuwe records tijdens de test (in deze volgorde):
+#   Zaal 5 (C4), boeking 4 (D4), boeking 5 (D10), boeking 6 (D11), boeking 7 (D18)
+# =====================================================================
+
+
+### =====================================================
+### A. Authenticatie
+### =====================================================
+
+### A1 - Registreren van een gewone gebruiker: 200
 POST {{host}}/auth/register
 Content-Type: application/json
 
-{
-  "username": "mauro3",
-  "password": "geheim123"
-}
+{ "username": "testuser", "password": "geheim123" }
 
-### 2. Inloggen
+### A2 - Dubbele gebruikersnaam: 409
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{ "username": "testuser", "password": "geheim123" }
+
+### A3 - Wachtwoord te kort: 400
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{ "username": "kortwachtwoord", "password": "abc" }
+
+### A4 - Inloggen met fout wachtwoord: 401
 POST {{host}}/auth/login
 Content-Type: application/json
 
-{
-  "username": "mauro3",
-  "password": "geheim123"
-}
+{ "username": "testuser", "password": "verkeerd" }
 
-### 3. Alle rooms ophalen
+### A5 - Inloggen met onbestaande gebruiker: 401
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "username": "bestaatniet", "password": "geheim123" }
+
+### A6 - Inloggen als admin: 200, plak het token in @adminToken
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "username": "admin", "password": "Admin123!" }
+
+### A7 - Inloggen als testuser (rol User): 200, plak het token in @userToken
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "username": "testuser", "password": "geheim123" }
+
+
+### =====================================================
+### B. Zalen lezen (open voor iedereen)
+### =====================================================
+
+### B1 - Alle zalen: 200 met 4 zalen
 GET {{host}}/rooms
 
-### 1 room ophalen
+### B2 - Zaal 1 met boekingen: 200, zaal A met 2 boekingen
 GET {{host}}/rooms/1
 
-### Zaal bijwerken
-PUT {{host}}/rooms/1
-Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWF1cm8yIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3OTM3MDE1OTYsImlzcyI6Ik1vdmllQXBpIiwiYXVkIjoiTW92aWVBcGlVc2VycyJ9.hiCZH27rvVu9C8ZntF8ng2uumaetKsSZkoZ8Gh2jJAo
+### B3 - Zaal die niet bestaat: 404
+GET {{host}}/rooms/999
 
-{
-  "name": "Vergaderzaal A Updated",
-  "capacity": 12,
-  "floor": 1,
-  "location": "Gebouw A"
-}
+### B4 - Filteren op verdieping: 200, enkel zaal A en B
+GET {{host}}/rooms?floor=1
 
-### Zaal verwijderen
-DELETE {{host}}/rooms/5
+### B5 - Zoeken op naam: 200, Vergaderzaal A en B
+GET {{host}}/rooms?search=zaal
 
-### 4. Bookings van een room ophalen
-GET {{host}}/rooms/1/bookings
+### B6 - Sorteren op capaciteit: 200, oplopend: B (4), Directiekamer (6), A (8), Brainstormruimte (12)
+GET {{host}}/rooms?sortBy=capacity
 
-### 5. Nieuwe booking maken (token nodig)
-POST {{host}}/rooms/1/bookings
-Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWF1cm8yIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3OTM3MDE1OTYsImlzcyI6Ik1vdmllQXBpIiwiYXVkIjoiTW92aWVBcGlVc2VycyJ9.hiCZH27rvVu9C8ZntF8ng2uumaetKsSZkoZ8Gh2jJAo
+### B7 - Ongeldige sorteerwaarde: 400
+GET {{host}}/rooms?sortBy=kleur
 
-{
-  "title": "Teamoverleg",
-  "startTime": "2026-03-02T09:00:00",
-  "endTime": "2026-03-02T10:00:00",
-  "BookedBy": "admin"
-}
+### B8 - Paginatie: 200 met precies 2 zalen
+GET {{host}}/rooms?page=1&pageSize=2
 
-### 6. Booking verwijderen (token nodig)
-DELETE {{host}}/rooms/1/bookings/1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWF1cm8yIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3OTM3MDE1OTYsImlzcyI6Ik1vdmllQXBpIiwiYXVkIjoiTW92aWVBcGlVc2VycyJ9.hiCZH27rvVu9C8ZntF8ng2uumaetKsSZkoZ8Gh2jJAo
+### B9 - Te grote pagina: 400
+GET {{host}}/rooms?pageSize=100
 
-
-### 7. Alle equipment van een room ophalen
+### B10 - Uitrusting van zaal 1: 200, enkel id en name (geen room-veld)
 GET {{host}}/rooms/1/equipment
 
-### 5. Nieuwe zaal maken 
+### B11 - Uitrusting van een zaal die niet bestaat: 404
+GET {{host}}/rooms/999/equipment
+
+
+### =====================================================
+### C. Zaalbeheer (enkel Admin)
+### =====================================================
+
+### C1 - Zaal maken zonder token: 401
 POST {{host}}/rooms
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWF1cm8yIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3OTM3MDE1OTYsImlzcyI6Ik1vdmllQXBpIiwiYXVkIjoiTW92aWVBcGlVc2VycyJ9.hiCZH27rvVu9C8ZntF8ng2uumaetKsSZkoZ8Gh2jJAo
 
-{
-  "name": "Innovatieruimte",
-  "capacity": 10,
-  "floor": 2,
-  "location": "Gebouw D"
-}
+{ "name": "Testzaal", "capacity": 10, "floor": 2, "location": "Gebouw D" }
+
+### C2 - Zaal maken met een ongeldig token: 401
+POST {{host}}/rooms
+Content-Type: application/json
+Authorization: Bearer ditiseenongeldigtoken
+
+{ "name": "Testzaal", "capacity": 10, "floor": 2, "location": "Gebouw D" }
+
+### C3 - Zaal maken als gewone gebruiker: 403
+POST {{host}}/rooms
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "name": "Testzaal", "capacity": 10, "floor": 2, "location": "Gebouw D" }
+
+### C4 - Zaal maken als admin: 201 (met Location-header, de nieuwe zaal krijgt id 5)
+POST {{host}}/rooms
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "name": "Testzaal", "capacity": 10, "floor": 2, "location": "Gebouw D" }
+
+### C5 - Dezelfde naam nog eens: 409
+POST {{host}}/rooms
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "name": "Testzaal", "capacity": 10, "floor": 2, "location": "Gebouw D" }
+
+### C6 - Ongeldige invoer (lege naam, capaciteit 0): 400
+POST {{host}}/rooms
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "name": "", "capacity": 0, "floor": 2, "location": "Gebouw D" }
+
+### C7 - Location ontbreekt: 400
+POST {{host}}/rooms
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "name": "Zaal zonder locatie", "capacity": 10, "floor": 2 }
+
+### C8 - Zaal 5 bijwerken zonder token: 401
+PUT {{host}}/rooms/5
+Content-Type: application/json
+
+{ "name": "Testzaal bijgewerkt", "capacity": 12, "floor": 2, "location": "Gebouw D" }
+
+### C9 - Zaal 5 bijwerken als gewone gebruiker: 403
+PUT {{host}}/rooms/5
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "name": "Testzaal bijgewerkt", "capacity": 12, "floor": 2, "location": "Gebouw D" }
+
+### C10 - Zaal 5 bijwerken als admin: 204
+PUT {{host}}/rooms/5
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "name": "Testzaal bijgewerkt", "capacity": 12, "floor": 2, "location": "Gebouw D" }
+
+### C11 - Zaal die niet bestaat bijwerken: 404
+PUT {{host}}/rooms/999
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "name": "Bestaat niet", "capacity": 5, "floor": 1, "location": "Nergens" }
+
+### C12 - Zaal 5 verwijderen zonder token: 401
+DELETE {{host}}/rooms/5
+
+### C13 - Zaal 5 verwijderen als gewone gebruiker: 403
+DELETE {{host}}/rooms/5
+Authorization: Bearer {{userToken}}
+
+### C14 - Zaal die niet bestaat verwijderen: 404
+DELETE {{host}}/rooms/999
+Authorization: Bearer {{adminToken}}
+
+
+### =====================================================
+### D. Boekingen
+### =====================================================
+
+### D1 - Boekingen van zaal 1: 200 met 2 boekingen (Teamoverleg, Sprintreview)
+GET {{host}}/rooms/1/bookings
+
+### D2 - Boekingen van een zaal die niet bestaat: 404
+GET {{host}}/rooms/999/bookings
+
+### D3 - Boeking maken zonder token: 401
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+
+{ "title": "Zonder token", "startTime": "2026-04-01T09:00:00", "endTime": "2026-04-01T10:00:00" }
+
+### D4 - Boeking maken als gewone gebruiker: 201, bookedBy = testuser (krijgt id 4)
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Eerste testboeking", "startTime": "2026-04-01T09:00:00", "endTime": "2026-04-01T10:00:00" }
+
+### D5 - Boeking 4 opvragen (de Location-URL werkt): 200
+GET {{host}}/rooms/2/bookings/4
+
+### D6 - Boeking 4 opvragen via de verkeerde zaal: 404
+GET {{host}}/rooms/3/bookings/4
+
+### D7 - Exact dezelfde tijd (overlap): 409
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Zelfde tijd", "startTime": "2026-04-01T09:00:00", "endTime": "2026-04-01T10:00:00" }
+
+### D8 - Gedeeltelijke overlap (09:30 tot 10:30): 409
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Gedeeltelijke overlap", "startTime": "2026-04-01T09:30:00", "endTime": "2026-04-01T10:30:00" }
+
+### D9 - Overlap met de geseede boeking Teamoverleg (zaal 1): 409
+POST {{host}}/rooms/1/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Botst met Teamoverleg", "startTime": "2026-03-02T09:30:00", "endTime": "2026-03-02T09:45:00" }
+
+### D10 - Aansluitende boeking (10:00 tot 11:00) is geen overlap: 201 (krijgt id 5)
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Aansluitend", "startTime": "2026-04-01T10:00:00", "endTime": "2026-04-01T11:00:00" }
+
+### D11 - Zelfde tijd in een andere zaal is toegestaan: 201 (krijgt id 6)
+POST {{host}}/rooms/4/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Andere zaal, zelfde tijd", "startTime": "2026-04-01T09:00:00", "endTime": "2026-04-01T10:00:00" }
+
+### D12 - Eindtijd voor begintijd: 400
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Omgekeerd", "startTime": "2026-04-02T11:00:00", "endTime": "2026-04-02T10:00:00" }
+
+### D13 - Eindtijd gelijk aan begintijd: 400
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Nul minuten", "startTime": "2026-04-02T10:00:00", "endTime": "2026-04-02T10:00:00" }
+
+### D14 - StartTime ontbreekt: 400
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Zonder start", "endTime": "2026-04-02T10:00:00" }
+
+### D15 - Titel is leeg: 400
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "", "startTime": "2026-04-02T09:00:00", "endTime": "2026-04-02T10:00:00" }
+
+### D16 - Titel te lang (meer dan 100 tekens): 400
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "startTime": "2026-04-02T09:00:00", "endTime": "2026-04-02T10:00:00" }
+
+### D17 - Boeking in een zaal die niet bestaat: 404
+POST {{host}}/rooms/999/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Zaal bestaat niet", "startTime": "2026-04-02T09:00:00", "endTime": "2026-04-02T10:00:00" }
+
+### D18 - BookedBy in de body wordt genegeerd: 201, maar bookedBy = testuser en niet iemand-anders (krijgt id 7)
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Op naam van een ander?", "startTime": "2026-04-03T09:00:00", "endTime": "2026-04-03T10:00:00", "bookedBy": "iemand-anders" }
+
+### D19 - Alle boekingen van zaal 2: 200 met 3 boekingen (4, 5 en 7), alle met bookedBy testuser
+GET {{host}}/rooms/2/bookings
+
+
+### =====================================================
+### E. Boekingen verwijderen en opruimen
+### =====================================================
+
+### E1 - Boeking 4 verwijderen zonder token: 401
+DELETE {{host}}/rooms/2/bookings/4
+
+### E2 - Boeking 4 verwijderen via de verkeerde zaal: 404 (de boeking blijft bestaan)
+DELETE {{host}}/rooms/3/bookings/4
+Authorization: Bearer {{userToken}}
+
+### E3 - Controle: boeking 4 bestaat nog: 200
+GET {{host}}/rooms/2/bookings/4
+
+### E4 - Boeking 4 verwijderen via de juiste zaal: 204
+DELETE {{host}}/rooms/2/bookings/4
+Authorization: Bearer {{userToken}}
+
+### E5 - Boeking 4 nog eens verwijderen: 404
+DELETE {{host}}/rooms/2/bookings/4
+Authorization: Bearer {{userToken}}
+
+### E6 - Opruimen: boeking 5 (aansluitende boeking): 204
+DELETE {{host}}/rooms/2/bookings/5
+Authorization: Bearer {{userToken}}
+
+### E7 - Opruimen: boeking 6 (zaal 4): 204
+DELETE {{host}}/rooms/4/bookings/6
+Authorization: Bearer {{userToken}}
+
+### E8 - Opruimen: boeking 7 (uit D18): 204
+DELETE {{host}}/rooms/2/bookings/7
+Authorization: Bearer {{userToken}}
+
+### E9 - Opruimen: zaal 5 verwijderen als admin: 204
+DELETE {{host}}/rooms/5
+Authorization: Bearer {{adminToken}}
+
+### E10 - Controle: zaal 5 bestaat niet meer: 404
+GET {{host}}/rooms/5

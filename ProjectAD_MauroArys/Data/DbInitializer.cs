@@ -1,4 +1,5 @@
-﻿using ProjectAD_MauroArys.Model;
+﻿using Microsoft.AspNetCore.Identity;
+using ProjectAD_MauroArys.Model;
 
 namespace ProjectAD_MauroArys.Data
 {
@@ -6,6 +7,8 @@ namespace ProjectAD_MauroArys.Data
     {
         public static void Seed(AppDbContext context)
         {
+            SeedAdmin(context);
+
             if (context.Rooms.Any())
                 return;
 
@@ -58,6 +61,21 @@ namespace ProjectAD_MauroArys.Data
             };
 
             context.Equipment.AddRange(eq);
+            context.SaveChanges();
+
+
+        }
+        private static void SeedAdmin(AppDbContext context)
+        {
+            if (context.Users.Any(u => u.Username == "admin"))
+            {
+                return;
+            }
+
+            var admin = new User { Username = "admin", Role = "Admin" };
+            admin.PasswordHash = new PasswordHasher<User>().HashPassword(admin, "Admin123!");
+
+            context.Users.Add(admin);
             context.SaveChanges();
         }
     }

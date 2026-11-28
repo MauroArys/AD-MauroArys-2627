@@ -5,15 +5,13 @@ namespace ProjectAD_MauroArys.Dtos
     public class BookingInputDto
     {
         [Required]
+        [StringLength(100, MinimumLength = 1)]
         public string Title { get; set; } = "";
 
         [Required]
-        public DateTime StartTime { get; set; }
+        public DateTime? StartTime { get; set; }
 
         [Required]
-        public DateTime EndTime { get; set; }
-
-        [Required]
-        public string BookedBy { get; set; } = "";
+        public DateTime? EndTime { get; set; }
     }
 }

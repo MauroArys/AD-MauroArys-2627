@@ -77,5 +77,15 @@ namespace ProjectAD_MauroArys.Data
                                  .ToListAsync();
         }
 
+        public async Task<bool> NameExistsAsync(string name)
+        {
+            return await _context.Rooms.AnyAsync(r => r.Name == name);
+        }
+
+        public async Task<bool> HasOverlapAsync(int roomId, DateTime start, DateTime end)
+        {
+            return await _context.Bookings.AnyAsync(b =>
+                b.RoomId == roomId && start < b.EndTime && b.StartTime < end);
+        }
     }
-    }
+}

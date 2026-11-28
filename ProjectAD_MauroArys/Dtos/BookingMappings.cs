@@ -21,9 +21,8 @@ namespace ProjectAD_MauroArys.Dtos
             return new Booking
             {
                 Title = dto.Title,
-                StartTime = dto.StartTime,
-                EndTime = dto.EndTime,
-                BookedBy = dto.BookedBy
+                StartTime = dto.StartTime!.Value,
+                EndTime = dto.EndTime!.Value
             };
         }
     }

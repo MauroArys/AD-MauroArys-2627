@@ -15,7 +15,7 @@ namespace ProjectAD_MauroArys
 
             builder.Services.AddDbContext<AppDbContext>(options =>
             {
-                options.UseSqlite("Data Source=meetingrooms.db");
+                options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
                 options.LogTo(Console.WriteLine, LogLevel.Information);
             });
 
@@ -36,7 +36,8 @@ namespace ProjectAD_MauroArys
                         ValidIssuer = builder.Configuration["Jwt:Issuer"],
                         ValidAudience = builder.Configuration["Jwt:Audience"],
                         IssuerSigningKey = new SymmetricSecurityKey(
-                            Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+                                    Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]
+                                    ?? throw new InvalidOperationException("Jwt:Key ontbreekt in appsettings.json")))
                     };
                 });
 

@@ -1,6 +1,5 @@
 ﻿using ProjectAD_MauroArys.Data;
 using ProjectAD_MauroArys.Dtos;
-using ProjectAD_MauroArys.Model;
 
 namespace ProjectAD_MauroArys.Services
 {
@@ -29,7 +28,11 @@ namespace ProjectAD_MauroArys.Services
 
         public async Task<RoomDto?> CreateAsync(RoomInputDto dto)
         {
-           
+            if (await _repository.NameExistsAsync(dto.Name))
+            {
+                return null;
+            }
+
             var room = dto.ToEntity();
             await _repository.AddAsync(room);
             return room.ToDto();
@@ -39,7 +42,10 @@ namespace ProjectAD_MauroArys.Services
         {
             var room = await _repository.GetByIdAsync(id);
             if (room is null)
+            {
                 return false;
+            }
+                
 
             room.Name = dto.Name;
             room.Capacity = dto.Capacity;
@@ -54,69 +60,85 @@ namespace ProjectAD_MauroArys.Services
         {
             var room = await _repository.GetByIdAsync(id);
             if (room is null)
+            {
                 return false;
+            }
+                
 
             await _repository.DeleteAsync(room);
             return true;
         }
 
         // ---------------- BOOKINGS ----------------
-
         public async Task<List<BookingDto>?> GetBookingsAsync(int roomId)
         {
             if (!await _repository.ExistsAsync(roomId))
+            {
                 return null;
+            }
 
             var bookings = await _repository.GetBookingsAsync(roomId);
             return bookings.Select(b => b.ToDto()).ToList();
         }
-
-        public async Task<BookingDto?> AddBookingAsync(int roomId, BookingInputDto dto)
+        public async Task<BookingDto?> GetBookingAsync(int roomId, int bookingId)
         {
-            // 1. Room moet bestaan
-            if (!await _repository.ExistsAsync(roomId))
+            var booking = await _repository.GetBookingByIdAsync(bookingId);
+            if (booking is null || booking.RoomId != roomId)
+            {
                 return null;
+            }
 
-            // 2. EndTime > StartTime
-            if (dto.EndTime <= dto.StartTime)
-                return null;
-
-            // 3. Overlap-check
-            var existing = await _repository.GetBookingsAsync(roomId);
-
-            bool overlap = existing.Any(b =>
-                dto.StartTime < b.EndTime &&
-                b.StartTime < dto.EndTime);
-
-            if (overlap)
-                return null;
-
-            // 4. Booking aanmaken
-            var booking = dto.ToEntity();
-            booking.RoomId = roomId;
-
-            await _repository.AddBookingAsync(booking);
             return booking.ToDto();
         }
 
-        public async Task<bool> DeleteBookingAsync(int bookingId)
+        public async Task<BookingResult> AddBookingAsync(int roomId, BookingInputDto dto, string bookedBy)
         {
-            // 1. Bestaat booking?
+            if (!await _repository.ExistsAsync(roomId))
+            {
+                return new BookingResult { Error = BookingError.RoomNotFound };
+            }
+
+            var start = dto.StartTime!.Value;
+            var end = dto.EndTime!.Value;
+
+            if (end <= start)
+            {
+                return new BookingResult { Error = BookingError.InvalidTimes };
+            }
+
+            if (await _repository.HasOverlapAsync(roomId, start, end))
+            {
+                return new BookingResult { Error = BookingError.Overlap };
+            }
+
+            var booking = dto.ToEntity();
+            booking.RoomId = roomId;
+            booking.BookedBy = bookedBy;
+
+            await _repository.AddBookingAsync(booking);
+            return new BookingResult { Booking = booking.ToDto() };
+        }
+
+        public async Task<bool> DeleteBookingAsync(int roomId, int bookingId)
+        {
             var booking = await _repository.GetBookingByIdAsync(bookingId);
-
-            if (booking is null)
+            if (booking is null || booking.RoomId != roomId)
+            {
                 return false;
+            }
 
-            // 2. Verwijderen
             await _repository.DeleteBookingAsync(booking);
             return true;
         }
-        public async Task<List<Equipment>?> GetEquipmentAsync(int roomId)
+        public async Task<List<EquipmentDto>?> GetEquipmentAsync(int roomId)
         {
             if (!await _repository.ExistsAsync(roomId))
+            {
                 return null;
+            }
 
-            return await _repository.GetEquipmentAsync(roomId);
+            var equipment = await _repository.GetEquipmentAsync(roomId);
+            return equipment.Select(e => e.ToDto()).ToList();
         }
 
     }
