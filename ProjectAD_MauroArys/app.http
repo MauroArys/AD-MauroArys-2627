@@ -3,8 +3,8 @@
 # Stap 1: voer hieronder eerst de twee login-verzoeken uit (A6 en A7) en plak het
 # token uit elke response hier (zonder aanhalingstekens). Een token blijft 1 uur
 # geldig: krijg je later overal 401, log dan opnieuw in en plak de nieuwe tokens.
-@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NTg2MTY3MiwiaXNzIjoiTWVldGluZ1Jvb21BcGkiLCJhdWQiOiJNZWV0aW5nUm9vbUFwaVVzZXJzIn0.2qELbxWtImgyn0xiuDRd2pDdSUMcIxdLUh5gx9wANYc
-@userToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjIiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoidGVzdHVzZXIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwiZXhwIjoxNzk1ODYxNjk0LCJpc3MiOiJNZWV0aW5nUm9vbUFwaSIsImF1ZCI6Ik1lZXRpbmdSb29tQXBpVXNlcnMifQ.ol0WBsYNnIM95L7RJke-6Lv05KXA340x2U5n1WcrOiA
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjIyNDI5MiwiaXNzIjoiTWVldGluZ1Jvb21BcGkiLCJhdWQiOiJNZWV0aW5nUm9vbUFwaVVzZXJzIn0.Tn3GkNE-oWvmJVosx8btOQs-Nb-WnlAwIa1iQkgd5Ao
+@userToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjIiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoidGVzdHVzZXIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwiZXhwIjoxNzk2MjI0MzI2LCJpc3MiOiJNZWV0aW5nUm9vbUFwaSIsImF1ZCI6Ik1lZXRpbmdSb29tQXBpVXNlcnMifQ.2mErQTMIYLokMY1BRNhbNCzEpesTs4OuQFwKRmfLtQE
 
 # =====================================================================
 # VOLLEDIG TESTBESTAND - Boekingssysteem vergaderzalen
@@ -360,3 +360,123 @@ Authorization: Bearer {{adminToken}}
 
 ### E10 - Controle: zaal 5 bestaat niet meer: 404
 GET {{host}}/rooms/5
+
+### =====================================================
+### F. Filters, bewerken en rechten (uitvoeren na blok E)
+### =====================================================
+
+### F1 - Zalen met een minimumcapaciteit van 8: 200 met Brainstormruimte en Vergaderzaal A
+GET {{host}}/rooms?minCapacity=8
+
+### F2 - Zalen met een beamer: 200 met enkel Vergaderzaal A
+GET {{host}}/rooms?equipment=beamer
+
+### F3 - Whiteboard en minimaal 8 personen: 200 met enkel Vergaderzaal A
+GET {{host}}/rooms?equipment=whiteboard&minCapacity=8
+
+### F4 - Boekingen van zaal 1 op 02/03: 200 met 2 boekingen
+GET {{host}}/rooms/1/bookings?date=2026-03-02
+
+### F5 - Boekingen van zaal 1 op 03/03: 200 met een lege lijst
+GET {{host}}/rooms/1/bookings?date=2026-03-03
+
+### F6 - Ongeldige datum: 400
+GET {{host}}/rooms/1/bookings?date=morgen
+
+### F7 - Boeking maken (krijgt id 8): 201
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Te bewerken", "startTime": "2026-05-01T09:00:00", "endTime": "2026-05-01T10:00:00" }
+
+### F8 - Tweede boeking maken (krijgt id 9): 201
+POST {{host}}/rooms/2/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Blokkeert", "startTime": "2026-05-01T11:00:00", "endTime": "2026-05-01T12:00:00" }
+
+### F9 - Boeking 8 bewerken zonder token: 401
+PUT {{host}}/rooms/2/bookings/8
+Content-Type: application/json
+
+{ "title": "Aangepast", "startTime": "2026-05-01T09:00:00", "endTime": "2026-05-01T10:30:00" }
+
+### F10 - Geseede boeking 1 (van admin) bewerken als testuser: 403
+PUT {{host}}/rooms/1/bookings/1
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Gekaapt", "startTime": "2026-03-02T09:00:00", "endTime": "2026-03-02T10:00:00" }
+
+### F11 - Eigen boeking 8 verlengen tot 10:30 (overlapt niet met zichzelf): 204
+PUT {{host}}/rooms/2/bookings/8
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Aangepast", "startTime": "2026-05-01T09:00:00", "endTime": "2026-05-01T10:30:00" }
+
+### F12 - Controle: titel en eindtijd zijn aangepast: 200
+GET {{host}}/rooms/2/bookings/8
+
+### F13 - Bewerken naar een tijd die botst met boeking 9: 409
+PUT {{host}}/rooms/2/bookings/8
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Aangepast", "startTime": "2026-05-01T11:30:00", "endTime": "2026-05-01T12:30:00" }
+
+### F14 - Eindtijd voor begintijd: 400
+PUT {{host}}/rooms/2/bookings/8
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Aangepast", "startTime": "2026-05-01T10:00:00", "endTime": "2026-05-01T09:00:00" }
+
+### F15 - Boeking 8 bewerken via de verkeerde zaal: 404
+PUT {{host}}/rooms/3/bookings/8
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Aangepast", "startTime": "2026-05-01T09:00:00", "endTime": "2026-05-01T10:00:00" }
+
+### F16 - Boeking die niet bestaat bewerken: 404
+PUT {{host}}/rooms/2/bookings/999
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{ "title": "Aangepast", "startTime": "2026-05-01T09:00:00", "endTime": "2026-05-01T10:00:00" }
+
+### F17 - Admin mag de boeking van een ander bewerken: 204
+PUT {{host}}/rooms/2/bookings/8
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "title": "Aangepast door admin", "startTime": "2026-05-01T09:00:00", "endTime": "2026-05-01T10:00:00" }
+
+### F18 - Geseede boeking 1 (van admin) verwijderen als testuser: 403
+DELETE {{host}}/rooms/1/bookings/1
+Authorization: Bearer {{userToken}}
+
+### F19 - Admin mag de boeking van een ander verwijderen (boeking 9): 204
+DELETE {{host}}/rooms/2/bookings/9
+Authorization: Bearer {{adminToken}}
+
+### F20 - Eigenaar verwijdert zijn eigen boeking 8: 204
+DELETE {{host}}/rooms/2/bookings/8
+Authorization: Bearer {{userToken}}
+
+### F21 - Zaal 2 hernoemen naar een bestaande naam (Vergaderzaal A): 409
+PUT {{host}}/rooms/2
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "name": "Vergaderzaal A", "capacity": 4, "floor": 1, "location": "Gebouw A" }
+
+### F22 - Zaal 2 bijwerken met haar eigen naam: 204
+PUT {{host}}/rooms/2
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "name": "Vergaderzaal B", "capacity": 4, "floor": 1, "location": "Gebouw A" }

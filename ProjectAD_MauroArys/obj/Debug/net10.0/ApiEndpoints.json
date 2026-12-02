@@ -50,6 +50,16 @@
         "IsRequired": false
       },
       {
+        "Name": "MinCapacity",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "Equipment",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
         "Name": "Search",
         "Type": "System.String",
         "IsRequired": false
@@ -169,6 +179,11 @@
         "Name": "roomId",
         "Type": "System.Int32",
         "IsRequired": true
+      },
+      {
+        "Name": "date",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []
@@ -210,6 +225,32 @@
       {
         "Name": "id",
         "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjectAD_MauroArys.Controllers.BookingsController",
+    "Method": "Update",
+    "RelativePath": "rooms/{roomId}/bookings/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roomId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ProjectAD_MauroArys.Dtos.BookingInputDto",
         "IsRequired": true
       }
     ],

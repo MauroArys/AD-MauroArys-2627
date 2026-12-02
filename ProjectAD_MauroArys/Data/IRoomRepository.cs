@@ -11,14 +11,19 @@ namespace ProjectAD_MauroArys.Data
         Task UpdateAsync(Room room);
         Task DeleteAsync(Room room);
         Task<bool> ExistsAsync(int id);
-        Task<List<Booking>> GetBookingsAsync(int roomId);
-        Task AddBookingAsync(Booking booking);
+        
 
+        Task<List<Booking>> GetBookingsAsync(int roomId, DateTime? date);
         Task<Booking?> GetBookingByIdAsync(int id);
+        Task AddBookingAsync(Booking booking);
+        Task UpdateBookingAsync(Booking booking);
         Task DeleteBookingAsync(Booking booking);
+        Task<bool> NameExistsAsync(string name);
+        Task<bool> NameExistsForOtherRoomAsync(string name, int roomId);
+
+        Task<bool> HasOverlapAsync(int roomId, DateTime start, DateTime end);
+        Task<bool> HasOverlapForOtherBookingsAsync(int roomId, DateTime start, DateTime end, int bookingId);
 
         Task<List<Equipment>> GetEquipmentAsync(int roomId);
-        Task<bool> NameExistsAsync(string name);
-        Task<bool> HasOverlapAsync(int roomId, DateTime start, DateTime end);
     }
 }

@@ -7,16 +7,48 @@
       "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:app.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\services\\roomservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:services\\roomservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\data\\roomrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:data\\roomrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\data\\iroomrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:data\\iroomrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\controllers\\roomscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:controllers\\roomscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\controllers\\bookingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:controllers\\bookingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\services\\iroomservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:services\\iroomservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\services\\bookingresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:services\\bookingresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\services\\roomupdateresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:services\\roomupdateresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\dtos\\roomqueryextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:dtos\\roomqueryextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\dtos\\roomquerydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:dtos\\roomquerydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\dtos\\roominputdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -31,14 +63,6 @@
       "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\data\\roomrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:data\\roomrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\data\\iroomrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:data\\iroomrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\dtos\\bookingmappings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:dtos\\bookingmappings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -47,24 +71,12 @@
       "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:dtos\\bookinginputdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\services\\iroomservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:services\\iroomservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\dtos\\equipmentmappings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:dtos\\equipmentmappings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\dtos\\equipmentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:dtos\\equipmentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\controllers\\bookingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:controllers\\bookingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\services\\bookingresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:services\\bookingresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -107,14 +119,6 @@
       "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:dtos\\tokendto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\dtos\\roomqueryextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:dtos\\roomqueryextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\dtos\\roomquerydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:dtos\\roomquerydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|c:\\dev\\projectad_mauroarys\\dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E92A77A8-9334-1196-36D4-CB74D36EB207}|ProjectAD_MauroArys.csproj|solutionrelative:dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -150,8 +154,92 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 6,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IRoomRepository.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Data\\IRoomRepository.cs",
+              "RelativeDocumentMoniker": "Data\\IRoomRepository.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Data\\IRoomRepository.cs",
+              "RelativeToolTip": "Data\\IRoomRepository.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAArwBgAAABsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T12:41:34.321Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RoomsController.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Controllers\\RoomsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\RoomsController.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Controllers\\RoomsController.cs",
+              "RelativeToolTip": "Controllers\\RoomsController.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAYwEYAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-27T12:53:58.845Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RoomRepository.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Data\\RoomRepository.cs",
+              "RelativeDocumentMoniker": "Data\\RoomRepository.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Data\\RoomRepository.cs",
+              "RelativeToolTip": "Data\\RoomRepository.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAAwG0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-27T13:05:19.647Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RoomService.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Services\\RoomService.cs",
+              "RelativeDocumentMoniker": "Services\\RoomService.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Services\\RoomService.cs",
+              "RelativeToolTip": "Services\\RoomService.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAwwJUAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T12:45:39.468Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BookingsController.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Controllers\\BookingsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BookingsController.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Controllers\\BookingsController.cs",
+              "RelativeToolTip": "Controllers\\BookingsController.cs",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAgwIEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-27T12:53:43.465Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IRoomService.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Services\\IRoomService.cs",
+              "RelativeDocumentMoniker": "Services\\IRoomService.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Services\\IRoomService.cs",
+              "RelativeToolTip": "Services\\IRoomService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T12:45:05.401Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -160,7 +248,7 @@
               "RelativeDocumentMoniker": "app.http",
               "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\app.http",
               "RelativeToolTip": "app.http",
-              "ViewState": "AgIAADoAAAAAAAAAAAA5wD4BAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAHcBAAAAAAAAAAAiwM4BAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
               "WhenOpened": "2026-11-24T09:44:28.3Z",
               "EditorCaption": "",
@@ -168,77 +256,63 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "RoomService.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Services\\RoomService.cs",
-              "RelativeDocumentMoniker": "Services\\RoomService.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Services\\RoomService.cs",
-              "RelativeToolTip": "Services\\RoomService.cs",
-              "ViewState": "AgIAAD0AAAAAAAAAAAAYwFEAAAAcAAAAAAAAAA==",
+              "DocumentIndex": 7,
+              "Title": "BookingResult.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Services\\BookingResult.cs",
+              "RelativeDocumentMoniker": "Services\\BookingResult.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Services\\BookingResult.cs",
+              "RelativeToolTip": "Services\\BookingResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAwAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-30T12:45:39.468Z",
+              "WhenOpened": "2026-11-28T09:01:55.638Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "RoomsController.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Controllers\\RoomsController.cs",
-              "RelativeDocumentMoniker": "Controllers\\RoomsController.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Controllers\\RoomsController.cs",
-              "RelativeToolTip": "Controllers\\RoomsController.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAACEAAAAQAAAAAAAAAA==",
+              "DocumentIndex": 8,
+              "Title": "RoomUpdateResult.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Services\\RoomUpdateResult.cs",
+              "RelativeDocumentMoniker": "Services\\RoomUpdateResult.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Services\\RoomUpdateResult.cs",
+              "RelativeToolTip": "Services\\RoomUpdateResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-27T12:53:58.845Z",
+              "WhenOpened": "2026-12-02T13:57:16.605Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "RoomInputDto.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomInputDto.cs",
-              "RelativeDocumentMoniker": "Dtos\\RoomInputDto.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomInputDto.cs",
-              "RelativeToolTip": "Dtos\\RoomInputDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAyAAAAAAAAAA==",
+              "DocumentIndex": 9,
+              "Title": "RoomQueryExtensions.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomQueryExtensions.cs",
+              "RelativeDocumentMoniker": "Dtos\\RoomQueryExtensions.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomQueryExtensions.cs",
+              "RelativeToolTip": "Dtos\\RoomQueryExtensions.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAYwCYAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-27T13:12:57.685Z",
+              "WhenOpened": "2026-10-27T13:17:12.913Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAUwCcAAABBAAAAAAAAAA==",
+              "DocumentIndex": 10,
+              "Title": "RoomQueryDto.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomQueryDto.cs",
+              "RelativeDocumentMoniker": "Dtos\\RoomQueryDto.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomQueryDto.cs",
+              "RelativeToolTip": "Dtos\\RoomQueryDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-27T12:51:34.928Z",
+              "WhenOpened": "2026-10-27T13:16:34.426Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Room.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Model\\Room.cs",
-              "RelativeDocumentMoniker": "Model\\Room.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Model\\Room.cs",
-              "RelativeToolTip": "Model\\Room.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-27T12:39:19.573Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 14,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\appsettings.json",
               "RelativeDocumentMoniker": "appsettings.json",
@@ -247,40 +321,50 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-10-30T13:38:44.49Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "RoomRepository.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Data\\RoomRepository.cs",
-              "RelativeDocumentMoniker": "Data\\RoomRepository.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Data\\RoomRepository.cs",
-              "RelativeToolTip": "Data\\RoomRepository.cs",
-              "ViewState": "AgIAAEIAAAAAAAAAAAAiwFgAAAAJAAAAAAAAAA==",
+              "DocumentIndex": 13,
+              "Title": "Room.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Model\\Room.cs",
+              "RelativeDocumentMoniker": "Model\\Room.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Model\\Room.cs",
+              "RelativeToolTip": "Model\\Room.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-27T13:05:19.647Z",
-              "EditorCaption": "",
+              "WhenOpened": "2026-10-27T12:39:19.573Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "IRoomRepository.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Data\\IRoomRepository.cs",
-              "RelativeDocumentMoniker": "Data\\IRoomRepository.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Data\\IRoomRepository.cs",
-              "RelativeToolTip": "Data\\IRoomRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAABNAAAAAAAAAA==",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAUwCcAAABBAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-30T12:41:34.321Z",
-              "EditorCaption": "",
+              "WhenOpened": "2026-10-27T12:51:34.928Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 12,
+              "Title": "RoomInputDto.cs",
+              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomInputDto.cs",
+              "RelativeDocumentMoniker": "Dtos\\RoomInputDto.cs",
+              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomInputDto.cs",
+              "RelativeToolTip": "Dtos\\RoomInputDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-27T13:12:57.685Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "BookingMappings.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\BookingMappings.cs",
               "RelativeDocumentMoniker": "Dtos\\BookingMappings.cs",
@@ -289,12 +373,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-27T13:45:16.665Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 16,
               "Title": "BookingInputDto.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\BookingInputDto.cs",
               "RelativeDocumentMoniker": "Dtos\\BookingInputDto.cs",
@@ -303,26 +386,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-27T13:44:11.582Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "IRoomService.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Services\\IRoomService.cs",
-              "RelativeDocumentMoniker": "Services\\IRoomService.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Services\\IRoomService.cs",
-              "RelativeToolTip": "Services\\IRoomService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-30T12:45:05.401Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 17,
               "Title": "EquipmentMappings.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\EquipmentMappings.cs",
               "RelativeDocumentMoniker": "Dtos\\EquipmentMappings.cs",
@@ -331,12 +399,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T09:07:18.471Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 18,
               "Title": "EquipmentDto.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\EquipmentDto.cs",
               "RelativeDocumentMoniker": "Dtos\\EquipmentDto.cs",
@@ -345,40 +412,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T09:06:48.164Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "BookingsController.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Controllers\\BookingsController.cs",
-              "RelativeDocumentMoniker": "Controllers\\BookingsController.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Controllers\\BookingsController.cs",
-              "RelativeToolTip": "Controllers\\BookingsController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE0AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-27T12:53:43.465Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "BookingResult.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Services\\BookingResult.cs",
-              "RelativeDocumentMoniker": "Services\\BookingResult.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Services\\BookingResult.cs",
-              "RelativeToolTip": "Services\\BookingResult.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAABEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T09:01:55.638Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 19,
               "Title": "DbInitializer.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Data\\DbInitializer.cs",
               "RelativeDocumentMoniker": "Data\\DbInitializer.cs",
@@ -387,12 +425,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAE8AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-27T13:37:56.782Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 20,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Model\\User.cs",
               "RelativeDocumentMoniker": "Model\\User.cs",
@@ -401,12 +438,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-27T12:44:22.605Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 21,
               "Title": "RoomMappings.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomMappings.cs",
               "RelativeDocumentMoniker": "Dtos\\RoomMappings.cs",
@@ -419,7 +455,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 22,
               "Title": "RoomDetailDto.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomDetailDto.cs",
               "RelativeDocumentMoniker": "Dtos\\RoomDetailDto.cs",
@@ -432,7 +468,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 23,
               "Title": "RoomDto.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomDto.cs",
               "RelativeDocumentMoniker": "Dtos\\RoomDto.cs",
@@ -445,7 +481,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 26,
               "Title": "Equipment.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Model\\Equipment.cs",
               "RelativeDocumentMoniker": "Model\\Equipment.cs",
@@ -458,7 +494,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 25,
               "Title": "AuthService.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Services\\AuthService.cs",
               "RelativeDocumentMoniker": "Services\\AuthService.cs",
@@ -471,7 +507,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 24,
               "Title": "IAuthService.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Services\\IAuthService.cs",
               "RelativeDocumentMoniker": "Services\\IAuthService.cs",
@@ -484,7 +520,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 28,
               "Title": "TokenDto.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\TokenDto.cs",
               "RelativeDocumentMoniker": "Dtos\\TokenDto.cs",
@@ -497,7 +533,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 27,
               "Title": "Booking.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Model\\Booking.cs",
               "RelativeDocumentMoniker": "Model\\Booking.cs",
@@ -510,33 +546,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "RoomQueryExtensions.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomQueryExtensions.cs",
-              "RelativeDocumentMoniker": "Dtos\\RoomQueryExtensions.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomQueryExtensions.cs",
-              "RelativeToolTip": "Dtos\\RoomQueryExtensions.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-27T13:17:12.913Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "RoomQueryDto.cs",
-              "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomQueryDto.cs",
-              "RelativeDocumentMoniker": "Dtos\\RoomQueryDto.cs",
-              "ToolTip": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RoomQueryDto.cs",
-              "RelativeToolTip": "Dtos\\RoomQueryDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-27T13:16:34.426Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 29,
               "Title": "RegisterDto.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\RegisterDto.cs",
               "RelativeDocumentMoniker": "Dtos\\RegisterDto.cs",
@@ -549,7 +559,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 30,
               "Title": "LoginDto.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\LoginDto.cs",
               "RelativeDocumentMoniker": "Dtos\\LoginDto.cs",
@@ -562,7 +572,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 31,
               "Title": "BookingDto.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Dtos\\BookingDto.cs",
               "RelativeDocumentMoniker": "Dtos\\BookingDto.cs",
@@ -575,7 +585,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 32,
               "Title": "UserRepository.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Data\\UserRepository.cs",
               "RelativeDocumentMoniker": "Data\\UserRepository.cs",
@@ -588,7 +598,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 33,
               "Title": "IUserRepository.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Data\\IUserRepository.cs",
               "RelativeDocumentMoniker": "Data\\IUserRepository.cs",
@@ -601,7 +611,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 34,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
@@ -614,7 +624,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 35,
               "Title": "AuthController.cs",
               "DocumentMoniker": "C:\\dev\\ProjectAD_MauroArys\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "Controllers\\AuthController.cs",

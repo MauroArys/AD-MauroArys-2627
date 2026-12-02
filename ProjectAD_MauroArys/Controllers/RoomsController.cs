@@ -54,10 +54,17 @@ namespace ProjectAD_MauroArys.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, RoomInputDto dto)
         {
-            var success = await _service.UpdateAsync(id, dto);
-            if (!success)
+            var result = await _service.UpdateAsync(id, dto);
+
+            switch (result)
             {
-                return NotFound();
+                case RoomUpdateResult.NotFound:
+                    return NotFound();
+
+                case RoomUpdateResult.DuplicateName:
+                    return Problem(
+                        title: "Er bestaat al een vergaderruimte met deze naam",
+                        statusCode: StatusCodes.Status409Conflict);
             }
 
             return NoContent();

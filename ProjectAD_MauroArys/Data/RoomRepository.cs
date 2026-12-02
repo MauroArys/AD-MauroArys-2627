@@ -46,11 +46,18 @@ namespace ProjectAD_MauroArys.Data
             return await _context.Rooms.AnyAsync(r => r.Id == id);
         }
 
-        public async Task<List<Booking>> GetBookingsAsync(int roomId)
+        public async Task<List<Booking>> GetBookingsAsync(int roomId, DateTime? date)
         {
-            return await _context.Bookings
-                                 .Where(b => b.RoomId == roomId)
-                                 .ToListAsync();
+            var query = _context.Bookings.Where(b => b.RoomId == roomId);
+
+            if (date != null)
+            {
+                var dayStart = date.Value.Date;
+                var dayEnd = dayStart.AddDays(1);
+                query = query.Where(b => b.StartTime < dayEnd && b.EndTime > dayStart);
+            }
+
+            return await query.OrderBy(b => b.StartTime).ToListAsync();
         }
 
         public async Task AddBookingAsync(Booking booking)
@@ -82,10 +89,30 @@ namespace ProjectAD_MauroArys.Data
             return await _context.Rooms.AnyAsync(r => r.Name == name);
         }
 
+        public async Task<bool> NameExistsForOtherRoomAsync(string name, int roomId)
+        {
+            return await _context.Rooms.AnyAsync(r => r.Name == name && r.Id != roomId);
+        }
+
         public async Task<bool> HasOverlapAsync(int roomId, DateTime start, DateTime end)
         {
             return await _context.Bookings.AnyAsync(b =>
                 b.RoomId == roomId && start < b.EndTime && b.StartTime < end);
+        }
+
+        public async Task<bool> HasOverlapForOtherBookingsAsync(int roomId, DateTime start, DateTime end, int bookingId)
+        {
+            return await _context.Bookings.AnyAsync(b =>
+                b.RoomId == roomId
+                && b.Id != bookingId
+                && start < b.EndTime
+                && b.StartTime < end);
+        }
+
+        public async Task UpdateBookingAsync(Booking booking)
+        {
+            _context.Bookings.Update(booking);
+            await _context.SaveChangesAsync();
         }
     }
 }

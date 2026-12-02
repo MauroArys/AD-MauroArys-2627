@@ -38,14 +38,18 @@ namespace ProjectAD_MauroArys.Services
             return room.ToDto();
         }
 
-        public async Task<bool> UpdateAsync(int id, RoomInputDto dto)
+        public async Task<RoomUpdateResult> UpdateAsync(int id, RoomInputDto dto)
         {
             var room = await _repository.GetByIdAsync(id);
-            if (room is null)
+            if (room == null)
             {
-                return false;
+                return RoomUpdateResult.NotFound;
             }
-                
+
+            if (await _repository.NameExistsForOtherRoomAsync(dto.Name, id))
+            {
+                return RoomUpdateResult.DuplicateName;
+            }
 
             room.Name = dto.Name;
             room.Capacity = dto.Capacity;
@@ -53,7 +57,7 @@ namespace ProjectAD_MauroArys.Services
             room.Location = dto.Location;
 
             await _repository.UpdateAsync(room);
-            return true;
+            return RoomUpdateResult.Succes;
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -70,14 +74,14 @@ namespace ProjectAD_MauroArys.Services
         }
 
         // ---------------- BOOKINGS ----------------
-        public async Task<List<BookingDto>?> GetBookingsAsync(int roomId)
+        public async Task<List<BookingDto>?> GetBookingsAsync(int roomId, DateTime? date)
         {
             if (!await _repository.ExistsAsync(roomId))
             {
                 return null;
             }
 
-            var bookings = await _repository.GetBookingsAsync(roomId);
+            var bookings = await _repository.GetBookingsAsync(roomId, date);
             return bookings.Select(b => b.ToDto()).ToList();
         }
         public async Task<BookingDto?> GetBookingAsync(int roomId, int bookingId)
@@ -119,16 +123,55 @@ namespace ProjectAD_MauroArys.Services
             return new BookingResult { Booking = booking.ToDto() };
         }
 
-        public async Task<bool> DeleteBookingAsync(int roomId, int bookingId)
+        public async Task<BookingResult> UpdateBookingAsync(int roomId, int bookingId, BookingInputDto dto, string userName, bool isAdmin)
         {
             var booking = await _repository.GetBookingByIdAsync(bookingId);
-            if (booking is null || booking.RoomId != roomId)
+            if (booking == null || booking.RoomId != roomId)
             {
-                return false;
+                return new BookingResult { Error = BookingError.BookingNotFound };
+            }
+
+            if (booking.BookedBy != userName && !isAdmin)
+            {
+                return new BookingResult { Error = BookingError.Forbidden };
+            }
+
+            var start = dto.StartTime!.Value;
+            var end = dto.EndTime!.Value;
+
+            if (end <= start)
+            {
+                return new BookingResult { Error = BookingError.InvalidTimes };
+            }
+
+            if (await _repository.HasOverlapForOtherBookingsAsync(roomId, start, end, bookingId))
+            {
+                return new BookingResult { Error = BookingError.Overlap };
+            }
+
+            booking.Title = dto.Title;
+            booking.StartTime = start;
+            booking.EndTime = end;
+
+            await _repository.UpdateBookingAsync(booking);
+            return new BookingResult { Booking = booking.ToDto() };
+        }
+
+        public async Task<BookingResult> DeleteBookingAsync(int roomId, int bookingId, string userName, bool isAdmin)
+        {
+            var booking = await _repository.GetBookingByIdAsync(bookingId);
+            if (booking == null || booking.RoomId != roomId)
+            {
+                return new BookingResult { Error = BookingError.BookingNotFound };
+            }
+
+            if (booking.BookedBy != userName && !isAdmin)
+            {
+                return new BookingResult { Error = BookingError.Forbidden };
             }
 
             await _repository.DeleteBookingAsync(booking);
-            return true;
+            return new BookingResult();
         }
         public async Task<List<EquipmentDto>?> GetEquipmentAsync(int roomId)
         {

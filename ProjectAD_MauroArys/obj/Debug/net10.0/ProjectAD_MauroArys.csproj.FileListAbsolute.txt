@@ -164,4 +164,3 @@ C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\compressed\8i65ygemua-{0}-tchfgznwy
 C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\compressed\ijkrpvcrcg-{0}-6auycbme2h-6auycbme2h.gz
 C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\compressed\bvu3g047ei-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\compressed\sa42mt2l5n-{0}-ysew0n4kjn-ysew0n4kjn.gz
-C:\dev\ProjectAD_MauroArys\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

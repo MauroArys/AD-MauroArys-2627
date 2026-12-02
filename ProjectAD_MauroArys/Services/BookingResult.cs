@@ -6,9 +6,10 @@ namespace ProjectAD_MauroArys.Services
     {
         None,
         RoomNotFound,
+        BookingNotFound,
         InvalidTimes,
-        Overlap
-
+        Overlap,
+        Forbidden
     }
     public class BookingResult
     {
