@@ -45,6 +45,16 @@ namespace ProjectAD_MauroArys
             builder.Services.AddControllers();
             builder.Services.AddProblemDetails();
 
+            builder.Services.AddCors(options =>
+            {
+                options.AddDefaultPolicy(policy =>
+                {
+                    policy.WithOrigins("http://localhost:5173")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
+
             var app = builder.Build();
 
             using (var scope = app.Services.CreateScope())
@@ -54,6 +64,7 @@ namespace ProjectAD_MauroArys
             }
 
             app.UseExceptionHandler();
+            app.UseCors();
             app.UseAuthentication();
             app.UseAuthorization();
             app.MapControllers();

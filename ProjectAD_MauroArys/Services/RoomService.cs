@@ -184,5 +184,10 @@ namespace ProjectAD_MauroArys.Services
             return equipment.Select(e => e.ToDto()).ToList();
         }
 
+        public async Task<List<RoomDto>> GetAvailableRoomsAsync(DateTime start, DateTime end, int? minCapacity, string? equipment)
+        {
+            var rooms = await _repository.GetAvailableRoomsAsync(start, end, minCapacity, equipment);
+            return rooms.Select(r => r.ToDto()).ToList();
+        }
     }
 }

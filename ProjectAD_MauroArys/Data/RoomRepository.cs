@@ -114,5 +114,27 @@ namespace ProjectAD_MauroArys.Data
             _context.Bookings.Update(booking);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<List<Room>> GetAvailableRoomsAsync(DateTime start, DateTime end, int? minCapacity, string? equipment)
+        {
+            var rooms = _context.Rooms.AsQueryable();
+
+            if (minCapacity != null)
+            {
+                rooms = rooms.Where(r => r.Capacity >= minCapacity);
+            }
+
+            if (!string.IsNullOrWhiteSpace(equipment))
+            {
+                rooms = rooms.Where(r => r.Equipment.Any(e =>
+                    EF.Functions.Like(e.Name, $"%{equipment}%")));
+            }
+
+            // Een zaal is vrij als GEEN enkele boeking overlapt met de gevraagde periode
+            return await rooms
+                .Where(r => !r.Bookings.Any(b => start < b.EndTime && b.StartTime < end))
+                .OrderBy(r => r.Name)
+                .ToListAsync();
+        }
     }
 }

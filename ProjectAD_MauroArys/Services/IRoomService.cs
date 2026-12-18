@@ -17,5 +17,7 @@ namespace ProjectAD_MauroArys.Services
         Task<BookingResult> DeleteBookingAsync(int roomId, int bookingId, string userName, bool isAdmin);
 
         Task<List<EquipmentDto>?> GetEquipmentAsync(int roomId);
+
+        Task<List<RoomDto>> GetAvailableRoomsAsync(DateTime start, DateTime end, int? minCapacity, string? equipment);
     }
 }

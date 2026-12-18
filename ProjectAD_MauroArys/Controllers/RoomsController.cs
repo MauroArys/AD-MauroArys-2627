@@ -23,6 +23,27 @@ namespace ProjectAD_MauroArys.Controllers
             return Ok(rooms);
         }
 
+        [HttpGet("available")]
+        public async Task<IActionResult> GetAvailable(DateTime? start, DateTime? end, int? minCapacity, string? equipment)
+        {
+            if (start == null || end == null)
+            {
+                return Problem(
+                    title: "Start en End zijn verplicht",
+                    statusCode: StatusCodes.Status400BadRequest);
+            }
+
+            if (end <= start)
+            {
+                return Problem(
+                    title: "End moet na Start liggen",
+                    statusCode: StatusCodes.Status400BadRequest);
+            }
+
+            var rooms = await _service.GetAvailableRoomsAsync(start.Value, end.Value, minCapacity, equipment);
+            return Ok(rooms);
+        }
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {

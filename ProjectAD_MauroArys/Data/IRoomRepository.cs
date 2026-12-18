@@ -25,5 +25,6 @@ namespace ProjectAD_MauroArys.Data
         Task<bool> HasOverlapForOtherBookingsAsync(int roomId, DateTime start, DateTime end, int bookingId);
 
         Task<List<Equipment>> GetEquipmentAsync(int roomId);
+        Task<List<Room>> GetAvailableRoomsAsync(DateTime start, DateTime end, int? minCapacity, string? equipment);
     }
 }
