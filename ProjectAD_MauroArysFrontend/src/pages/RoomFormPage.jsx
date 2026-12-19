@@ -12,6 +12,8 @@ export default function RoomFormPage() {
   const [capacity, setCapacity] = useState("");
   const [floor, setFloor] = useState("");
   const [location, setLocation] = useState("");
+  const [equipmentList, setEquipmentList] = useState([]);
+  const [newEquipment, setNewEquipment] = useState("");
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(isEdit);
@@ -25,6 +27,9 @@ export default function RoomFormPage() {
         setCapacity(String(room.capacity));
         setFloor(String(room.floor));
         setLocation(room.location);
+
+        const equipment = await apiGet("/rooms/" + id + "/equipment");
+        setEquipmentList(equipment.map((item) => item.name));
       } catch (err) {
         setServerError(err.message);
       }
@@ -35,6 +40,44 @@ export default function RoomFormPage() {
       loadRoom();
     }
   }, [id, isEdit]);
+
+  // Een stuk uitrusting aan de lijst toevoegen (nog niet opgeslagen in de API)
+  function addEquipment() {
+    const item = newEquipment.trim();
+
+    if (item === "") {
+      return;
+    }
+
+    if (item.length > 100) {
+      setErrors({ equipment: "Uitrusting mag maximaal 100 tekens bevatten." });
+      return;
+    }
+
+    const exists = equipmentList.some(
+      (e) => e.toLowerCase() === item.toLowerCase(),
+    );
+    if (exists) {
+      setErrors({ equipment: "Deze uitrusting staat er al bij." });
+      return;
+    }
+
+    setEquipmentList(equipmentList.concat(item));
+    setNewEquipment("");
+    setErrors({});
+  }
+
+  function removeEquipment(item) {
+    setEquipmentList(equipmentList.filter((e) => e !== item));
+  }
+
+  // Enter in het uitrustingsveld voegt toe, en verstuurt het formulier niet
+  function handleEquipmentKeyDown(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      addEquipment();
+    }
+  }
 
   function validate() {
     const newErrors = {};
@@ -55,6 +98,15 @@ export default function RoomFormPage() {
       newErrors.location = "Locatie is verplicht.";
     }
 
+    if (newEquipment.trim() !== "") {
+      newErrors.equipment =
+        "Je typte uitrusting maar voegde ze nog niet toe. Klik op Toevoegen of wis het veld.";
+    }
+
+    if (floor === "" || Number(floor) < 0 || Number(floor) > 5) {
+      newErrors.floor = "Verdieping moet tussen 0 en 5 liggen.";
+    }
+
     return newErrors;
   }
 
@@ -73,6 +125,7 @@ export default function RoomFormPage() {
       capacity: Number(capacity),
       floor: Number(floor),
       location: location.trim(),
+      equipment: equipmentList,
     };
 
     setSaving(true);
@@ -133,6 +186,8 @@ export default function RoomFormPage() {
           <input
             id="floor"
             type="number"
+            min="0"
+            max="5"
             value={floor}
             onChange={(e) => setFloor(e.target.value)}
           />
@@ -150,6 +205,47 @@ export default function RoomFormPage() {
           {errors.location && (
             <span className="field-error">{errors.location}</span>
           )}
+        </div>
+
+        <div className="field">
+          <label htmlFor="equipment">Uitrusting</label>
+          <div className="equipment-input">
+            <input
+              id="equipment"
+              type="text"
+              placeholder="bv. Beamer"
+              value={newEquipment}
+              onChange={(e) => setNewEquipment(e.target.value)}
+              onKeyDown={handleEquipmentKeyDown}
+            />
+            <button
+              type="button"
+              className="btn btn-light"
+              onClick={addEquipment}>
+              Toevoegen
+            </button>
+          </div>
+          {errors.equipment && (
+            <span className="field-error">{errors.equipment}</span>
+          )}
+
+          <div className="tags">
+            {equipmentList.map((item) => (
+              <span key={item} className="tag">
+                {item}
+                <button
+                  type="button"
+                  className="tag-remove"
+                  aria-label={"Verwijder " + item}
+                  onClick={() => removeEquipment(item)}>
+                  ×
+                </button>
+              </span>
+            ))}
+            {equipmentList.length === 0 && (
+              <span className="muted">Nog geen uitrusting toegevoegd.</span>
+            )}
+          </div>
         </div>
 
         <div className="form-actions">

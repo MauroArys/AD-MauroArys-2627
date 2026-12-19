@@ -15,6 +15,7 @@ namespace ProjectAD_MauroArys.Dtos
                 Location = room.Location,
             };
         }
+
         public static RoomDetailDto ToDetailDto(this Room room)
         {
             return new RoomDetailDto
@@ -30,13 +31,44 @@ namespace ProjectAD_MauroArys.Dtos
 
         public static Room ToEntity(this RoomInputDto dto)
         {
-            return new Room
+            var room = new Room
             {
                 Name = dto.Name,
                 Capacity = dto.Capacity,
                 Floor = dto.Floor,
                 Location = dto.Location,
             };
+
+            foreach (var name in dto.GetEquipmentNames())
+            {
+                room.Equipment.Add(new Equipment { Name = name });
+            }
+
+            return room;
+        }
+
+       
+        public static List<string> GetEquipmentNames(this RoomInputDto dto)
+        {
+            var names = new List<string>();
+
+            if (dto.Equipment == null)
+            {
+                return names;
+            }
+
+            foreach (var item in dto.Equipment)
+            {
+                var name = item.Trim();
+                var exists = names.Any(n => n.ToLower() == name.ToLower());
+
+                if (name != "" && !exists)
+                {
+                    names.Add(name);
+                }
+            }
+
+            return names;
         }
     }
 }

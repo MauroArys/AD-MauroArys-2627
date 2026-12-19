@@ -26,5 +26,6 @@ namespace ProjectAD_MauroArys.Data
 
         Task<List<Equipment>> GetEquipmentAsync(int roomId);
         Task<List<Room>> GetAvailableRoomsAsync(DateTime start, DateTime end, int? minCapacity, string? equipment);
+        Task ReplaceEquipmentAsync(int roomId, List<string> names);
     }
 }

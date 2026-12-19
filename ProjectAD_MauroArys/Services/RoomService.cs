@@ -57,6 +57,12 @@ namespace ProjectAD_MauroArys.Services
             room.Location = dto.Location;
 
             await _repository.UpdateAsync(room);
+
+            if (dto.Equipment != null)
+            {
+                await _repository.ReplaceEquipmentAsync(room.Id, dto.GetEquipmentNames());
+            }
+
             return RoomUpdateResult.Succes;
         }
 

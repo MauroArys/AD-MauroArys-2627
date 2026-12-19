@@ -136,5 +136,21 @@ namespace ProjectAD_MauroArys.Data
                 .OrderBy(r => r.Name)
                 .ToListAsync();
         }
+        public async Task ReplaceEquipmentAsync(int roomId, List<string> names)
+        {
+            // Eerst de oude uitrusting van de zaal verwijderen...
+            var oldEquipment = await _context.Equipment
+                .Where(e => e.RoomId == roomId)
+                .ToListAsync();
+            _context.Equipment.RemoveRange(oldEquipment);
+
+            // ...en dan de nieuwe lijst toevoegen
+            foreach (var name in names)
+            {
+                _context.Equipment.Add(new Equipment { RoomId = roomId, Name = name });
+            }
+
+            await _context.SaveChangesAsync();
+        }
     }
 }

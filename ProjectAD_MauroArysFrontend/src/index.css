@@ -360,3 +360,25 @@ h2 {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
 }
+
+/* ---------- Uitrusting in het zaalformulier ---------- */
+
+.equipment-input {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.equipment-input input {
+  flex: 1;
+}
+
+.tag-remove {
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  margin-left: 0.35rem;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
